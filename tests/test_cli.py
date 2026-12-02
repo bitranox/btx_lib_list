@@ -245,19 +245,20 @@ class TestUnknownCommand:
 
 @pytest.mark.os_agnostic
 class TestTracebackFlagWithoutSubcommand:
-    """Using --traceback without a subcommand runs noop_main."""
+    """An explicit traceback flag without a subcommand prints help, like a bare call."""
 
-    def test_exits_successfully(self, cli_runner: CliRunner) -> None:
-        """--traceback without a subcommand exits with code 0."""
-        result = cli_runner.invoke(cli_mod.cli, ["--traceback"])
+    @pytest.mark.parametrize("flag", ["--traceback", "--no-traceback"])
+    def test_prints_help_and_exits_successfully(
+        self,
+        isolated_traceback_config: None,
+        capsys: pytest.CaptureFixture[str],
+        flag: str,
+    ) -> None:
+        """--traceback or --no-traceback without a subcommand shows help and exits 0."""
+        exit_code = cli_mod.main([flag])
 
-        assert result.exit_code == 0
-
-    def test_does_not_show_help(self, cli_runner: CliRunner) -> None:
-        """--traceback without a subcommand does not display help."""
-        result = cli_runner.invoke(cli_mod.cli, ["--traceback"])
-
-        assert "Usage:" not in result.output
+        assert exit_code == 0
+        assert "Usage:" in capsys.readouterr().out
 
 
 # ---------------------------------------------------------------------------

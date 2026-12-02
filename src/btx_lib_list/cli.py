@@ -17,7 +17,6 @@ Contents
 * :func:`snapshot_traceback_state` / :func:`restore_traceback_state` - utilities
   for preserving and reapplying the global traceback preference.
 * :func:`cli` - root command group wiring the global options.
-* :func:`cli_main` - default action when no subcommand is provided.
 * :func:`cli_info`, :func:`cli_hello`, :func:`cli_fail` - subcommands covering
   metadata printing, success path, and failure path.
 * :func:`_record_traceback_choice`, :func:`_announce_traceback_choice` - persist
@@ -44,10 +43,9 @@ from typing import TYPE_CHECKING, Final
 
 import lib_cli_exit_tools
 import rich_click as click
-from click.core import ParameterSource
 
 from . import __init__conf__
-from .behaviors import emit_greeting, noop_main, raise_intentional_failure
+from .behaviors import emit_greeting, raise_intentional_failure
 from .typed_click import option, version_option
 
 if TYPE_CHECKING:
@@ -195,8 +193,8 @@ def _no_subcommand_requested(ctx: click.Context) -> bool:
     """Return ``True`` when the invocation did not name a subcommand.
 
     Why
-        The CLI defaults to calling ``noop_main`` when no subcommand appears; we
-        need a readable predicate to capture that intent.
+        The CLI prints help when no subcommand appears; we need a readable
+        predicate to capture that intent.
 
     Inputs
         ctx:
@@ -304,27 +302,6 @@ def _print_exception(exc: BaseException, *, tracebacks_enabled: bool, length_lim
     return lib_cli_exit_tools.get_system_exit_code(exc)
 
 
-def _traceback_option_requested(ctx: click.Context) -> bool:
-    """Return ``True`` when the user explicitly requested ``--traceback``.
-
-    Why
-        Determines whether a no-command invocation should run the default
-        behaviour or display the help screen.
-
-    Inputs
-        ctx:
-            Click context associated with the current invocation.
-
-    Outputs
-        bool:
-            ``True`` when the user provided ``--traceback`` or ``--no-traceback``;
-            ``False`` when the default value is in effect.
-    """
-
-    source = ctx.get_parameter_source("traceback")
-    return source not in (ParameterSource.DEFAULT, None)
-
-
 def _show_help(ctx: click.Context) -> None:
     """Render the command help to stdout."""
 
@@ -400,9 +377,8 @@ def cli(ctx: click.Context, traceback: bool) -> None:
     What
         Ensures a typed CliContext, stores the ``traceback`` flag, and mirrors
         the value into ``lib_cli_exit_tools.config`` so downstream helpers observe
-        the preference. When no subcommand (or options) are provided, the command
-        prints help instead of running the domain stub; otherwise the default
-        action delegates to :func:`cli_main`.
+        the preference. When no subcommand is provided the command prints help,
+        with or without an explicit ``--traceback``/``--no-traceback``.
 
     Side Effects
         Mutates :mod:`lib_cli_exit_tools.config` to reflect the requested
@@ -423,29 +399,7 @@ def cli(ctx: click.Context, traceback: bool) -> None:
     _record_traceback_choice(ctx, enabled=traceback)
     _announce_traceback_choice(traceback)
     if _no_subcommand_requested(ctx):
-        if _traceback_option_requested(ctx):
-            cli_main()
-        else:
-            _show_help(ctx)
-
-
-def cli_main() -> None:
-    """Run the placeholder domain entry when callers opt into execution.
-
-    Why
-        Maintains compatibility with tooling that expects the original
-        "do-nothing" behaviour by explicitly opting in via options (e.g.
-        ``--traceback`` without subcommands).
-
-    Side Effects
-        Delegates to :func:`noop_main`.
-
-    Examples
-    --------
-    >>> cli_main()
-    """
-
-    noop_main()
+        _show_help(ctx)
 
 
 @cli.command("info", context_settings=CLICK_CONTEXT_SETTINGS)

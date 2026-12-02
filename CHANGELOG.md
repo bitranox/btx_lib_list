@@ -7,6 +7,9 @@ the [Keep a Changelog](https://keepachangelog.com/) format.
 
 ### Fixed
 
+- `btx_lib_list --traceback` (or `--no-traceback`) without a command prints help and exits 0, like
+  a bare call. It used to run a placeholder through `cli.cli_main()` and print nothing;
+  `cli_main` is gone, `noop_main` stays in the public API.
 - `notebooks/Quickstart.ipynb` installs the checkout it runs in, so CI's "Execute notebooks" job
   tests the commit under test. It used to install `git+https://github.com/...` every time, which is
   the pushed default branch, so a pull request's notebook run tested the code already there.
