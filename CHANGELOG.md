@@ -15,6 +15,10 @@ the [Keep a Changelog](https://keepachangelog.com/) format.
   the pushed default branch, so a pull request's notebook run tested the code already there.
   Outside a checkout (a downloaded notebook) it still installs from GitHub.
 
+### Changed
+
+- Runtime dependency floor raised by the dependency refresh: `lib_cli_exit_tools>=2.5.0` (from 2.4.1).
+
 ## [1.0.8] - 2026-10-15
 
 ### Fixed
