@@ -5,6 +5,8 @@ the [Keep a Changelog](https://keepachangelog.com/) format.
 
 ## [Unreleased]
 
+## [1.0.9] - 2026-12-02
+
 ### Fixed
 
 - `btx_lib_list --traceback` (or `--no-traceback`) without a command prints help and exits 0, like
