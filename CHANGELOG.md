@@ -5,6 +5,13 @@ the [Keep a Changelog](https://keepachangelog.com/) format.
 
 ## [Unreleased]
 
+## [1.0.10] - 2026-12-03
+
+### Changed
+
+- CI runs nightly and on demand only (distributed from the CI template); the local bmk gate
+  checks every push and release, and dependabot no longer opens pip PRs.
+
 ## [1.0.9] - 2026-12-02
 
 ### Fixed
