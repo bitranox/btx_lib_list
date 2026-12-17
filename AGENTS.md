@@ -2,41 +2,15 @@
 
 ## On session start
 
-- Read following files from directory /media/srv-main/softdev/*/projects/softwarestack/systemprompts and keep their guidance in working memory:
-  - core_programming_solid.md
-  - bash_clean_architecture.md
-  - bash_clean_code.md
-  - bash_small_functions.md
-  - python_solid_architecture_enforcer.md
-  - use skill `bitranox:python-clean-architecture`
-  - python_clean_code.md
-  - python_small_functions_style.md
-  - use skill `bitranox:python-use-modern-libraries`
-  - python_structure_template.md
-  - self_documenting.md
-  - self_documenting_template.md
-  - python_jupyter_notebooks.md
-  - python_testing.md
+Load the bitranox skills the work calls for:
 
-always apply those Rules :
-
-- core_programming_solid.md
-
-when writing or refracturing Bash scripts, apply those Rules :
-
-- core_programming_solid.md
-- bash_clean_architecture.md
-- bash_clean_code.md
-- bash_small_functions.md
-
-when writing or refracturing Python scripts, apply those Rules :
-- core_programming_solid.md
-- python_solid_architecture_enforcer.md
-- use skill `bitranox:python-clean-architecture`
-- python_clean_code.md
-- python_small_functions_style.md
-- use skill `bitranox:python-use-modern-libraries`
-- python_lib_structure_template.md
+- always: `bitranox:coding-clean-architecture`
+- Python: `bitranox:coding-python-clean-architecture` (house rules in its section "Code inside a
+  module"), `bitranox:coding-python-use-modern-libraries`, `bitranox:coding-python-data-architecture`
+- Bash: `bitranox:coding-bash-clean-architecture`; `bitranox:coding-bash-reference` when in doubt
+  of syntax
+- Tests: `bitranox:process-test-design`; size targets: `bitranox:coding-refactoring`
+- Docs and comments: `bitranox:docs-write-architecture`
 
 ## Project Structure & Module Organization
 
@@ -75,13 +49,13 @@ when writing or refracturing Python scripts, apply those Rules :
 
 
 ## Coding Style & Naming Conventions
-  - apply python_clean_code.md
+  - follow the house rules in `bitranox:coding-python-clean-architecture` (section "Code inside a module")
 
 
 ## Commit & Pull Request Guidelines
 
 ## Architecture Overview
-  - use skill `bitranox:python-clean-architecture`
+  - use skill `bitranox:coding-python-clean-architecture`
 
 ## Security & Configuration Tips
 - `.env` is only for local tooling (CodeCov tokens, etc.); do not commit secrets.
